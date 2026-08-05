@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Usuario</title>
+</head>
+<body>
+
+<h1 th:text="${usuario.id_usuario == null} ? 'Registrar Usuario' : 'Editar Usuario'">
+    Formulario Usuario
+</h1>
+
+<hr>
+
+<form th:action="@{/view/usuarios/save}"
+      th:object="${usuario}"
+      method="post">
+
+    <!-- Campo oculto para el ID -->
+    <input type="hidden" th:field="*{id_usuario}">
+
+    <table>
+
+        <tr>
+            <td><label>documento:</label></td>
+            <td>
+                <input type="number"
+                       th:field="*{documento}"
+                       required>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label>nombre:</label></td>
+            <td>
+                <input type="text"
+                       th:field="*{nombre}"
+                       required>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label>apellido:</label></td>
+            <td>
+                <input type="text"
+                       th:field="*{apellido}"
+                       required>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label>correo:</label></td>
+            <td>
+                <input type="text"
+                       th:field="*{correo}"
+                       required>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label>telefono:</label></td>
+            <td>
+                <input type="text"
+                       th:field="*{telefono}"
+                       required>
+            </td>
+        </tr>
+
+        <tr>
+            <td><label>rol:</label></td>
+            <td>
+                <input type="text"
+                       th:field="*{rol}"
+                       required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <label>contraseña:</label>
+            </td>
+            <td>
+                <input type="password"
+                       th:field="*{contrasena}">
+
+                <span th:if="${usuario.id_usuario != null}">
+                        (Dejar vacío para conservar la contraseña actual)
+                    </span>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td colspan="2">
+
+                <button type="submit">
+                    Guardar
+                </button>
+
+                <a th:href="@{/view/usuarios}">
+                    Volver
+                </a>
+
+            </td>
+        </tr>
+
+    </table>
+
+</form>
+
+</body>
+</html>
