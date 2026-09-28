@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | Perfuma2s</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #faf7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor-login {
+            width: 900px;
+            min-height: 520px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(70, 30, 100, 0.15);
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Lado izquierdo */
+
+        .lado-izquierdo {
+            width: 45%;
+            background: linear-gradient(135deg, #8418A8, #5e147c);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 25px;
+        }
+
+        .lado-izquierdo h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .lado-izquierdo p {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Lado derecho */
+
+        .lado-derecho {
+            width: 55%;
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .lado-derecho h2 {
+            color: #4f4a6f;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            color: #4f4a6f;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d8d2e5;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .campo input:focus {
+            border-color: #8418A8;
+            box-shadow: 0 0 0 3px rgba(132, 24, 168, 0.1);
+        }
+
+        .boton-login {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            background: #8418A8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 5px;
+        }
+
+        .boton-login:hover {
+            background: #6d148b;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .registro {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .registro a {
+            color: #8418A8;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 750px) {
+            .contenedor-login {
+                width: 90%;
+                flex-direction: column;
+            }
+
+            .lado-izquierdo,
+            .lado-derecho {
+                width: 100%;
+            }
+
+            .lado-izquierdo {
+                padding: 30px;
+            }
+
+            .lado-izquierdo h1 {
+                font-size: 30px;
+            }
+
+            .lado-derecho {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor-login">
+
+    <!-- Presentación de Perfuma2s -->
+
+    <div class="lado-izquierdo">
+
+        <!-- Si tienes tu logo, puedes cambiar esta ruta -->
+        <img src="/img/complemento-iconos-2.png"
+             alt="Logo Perfuma2s"
+             class="logo">
+
+        <h1>Perfuma2s</h1>
+
+        <p>
+            Experiencias que te perfuman.
+            Descubre nuestras fragancias y encuentra
+            el aroma perfecto para ti.
+        </p>
+
+    </div>
+
+
+    <!-- Formulario -->
+
+    <div class="lado-derecho">
+
+        <h2>Bienvenido</h2>
+
+        <p class="subtitulo">
+            Inicia sesión en tu cuenta
+        </p>
+
+
+        <!-- Mensaje de error -->
+
+        <div class="error"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="campo">
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="Ingresa tu correo"
+                        required>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="contrasena">
+                    Contraseña
+                </label>
+
+                <input
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        placeholder="Ingresa tu contraseña"
+                        required>
+
+            </div>
+
+
+            <button type="submit" class="boton-login">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+
+        <div class="registro">
+
+            ¿No tienes una cuenta?
+            <a href="/view/usuarios/form">
+                Regístrate
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

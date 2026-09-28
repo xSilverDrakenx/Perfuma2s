@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi cuenta | Perfuma2s</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #faf7ff;
+            color: #1a1730;
+        }
+
+        /* Barra superior */
+
+        .barra-superior {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .marca img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .marca h1 {
+            color: #8418A8;
+            font-size: 25px;
+        }
+
+        .boton-salir {
+            text-decoration: none;
+            color: white;
+            background: #8418A8;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .boton-salir:hover {
+            background: #6d148b;
+        }
+
+        /* Contenido */
+
+        .contenido {
+            width: 90%;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+
+        .bienvenida {
+            margin-bottom: 30px;
+        }
+
+        .bienvenida h2 {
+            color: #4f4a6f;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .bienvenida p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        /* Tarjeta */
+
+        .tarjeta {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(70, 30, 100, 0.10);
+        }
+
+        .titulo-tarjeta {
+            color: #8418A8;
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .informacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .dato {
+            border: 1px solid #e4deed;
+            border-radius: 12px;
+            padding: 18px;
+            background: #faf7ff;
+        }
+
+        .dato .etiqueta {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .dato .valor {
+            color: #4f4a6f;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .mensaje {
+            margin-top: 30px;
+            padding: 18px;
+            background: #f2e5f7;
+            color: #5e147c;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+
+            .barra-superior {
+                padding: 0 20px;
+            }
+
+            .contenido {
+                width: 90%;
+                margin-top: 30px;
+            }
+
+            .informacion {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- Barra superior -->
+
+<header class="barra-superior">
+
+    <div class="marca">
+
+        <img src="/img/complemento-iconos-2.png"
+             alt="Logo Perfuma2s">
+
+        <h1>Perfuma2s</h1>
+
+    </div>
+
+
+    <a href="/logout" class="boton-salir">
+        Cerrar sesión
+    </a>
+
+</header>
+
+
+<!-- Contenido -->
+
+<main class="contenido">
+
+    <section class="bienvenida">
+
+        <h2>
+            ¡Bienvenido,
+            <span th:text="${usuario.nombre}">
+                Usuario
+            </span>!
+        </h2>
+
+        <p>
+            Esta es la información de tu cuenta.
+        </p>
+
+    </section>
+
+
+    <!-- Información del usuario -->
+
+    <section class="tarjeta">
+
+        <h3 class="titulo-tarjeta">
+            Información personal
+        </h3>
+
+
+        <div class="informacion">
+
+
+            <div class="dato">
+
+                <span class="etiqueta">
+                    Nombre
+                </span>
+
+                <span class="valor"
+                      th:text="${usuario.nombre}">
+                    Nombre
+                </span>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span class="etiqueta">
+                    Apellido
+                </span>
+
+                <span class="valor"
+                      th:text="${usuario.apellido}">
+                    Apellido
+                </span>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span class="etiqueta">
+                    Documento
+                </span>
+
+                <span class="valor"
+                      th:text="${usuario.documento}">
+                    Documento
+                </span>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span class="etiqueta">
+                    Correo electrónico
+                </span>
+
+                <span class="valor"
+                      th:text="${usuario.correo}">
+                    correo@email.com
+                </span>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span class="etiqueta">
+                    Teléfono
+                </span>
+
+                <span class="valor"
+                      th:text="${usuario.telefono}">
+                    Teléfono
+                </span>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span class="etiqueta">
+                    Rol
+                </span>
+
+                <span class="valor"
+                      th:text="${usuario.rol}">
+                    Usuario
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="mensaje">
+
+            Tus datos están asociados a tu cuenta de Perfuma2s.
+
+        </div>
+
+    </section>
+
+</main>
+
+
+</body>
+</html>
